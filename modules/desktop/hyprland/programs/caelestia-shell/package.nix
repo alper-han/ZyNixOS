@@ -133,6 +133,9 @@ let
         }
         sed -i '/^[[:space:]]*Background[[:space:]]*{}[[:space:]]*$/a\          ZynixShellExtensions {}' "$shell_qml"
       fi
+
+      # Null guards for vanished tray entries.
+      patch -p1 -d "$out/share/caelestia-shell" < ${./patches/tray-menu-null-guards.patch}
     '';
   });
 in

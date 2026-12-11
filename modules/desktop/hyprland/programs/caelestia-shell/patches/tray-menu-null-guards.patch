@@ -1,0 +1,87 @@
+--- a/modules/bar/popouts/Content.qml
++++ b/modules/bar/popouts/Content.qml
+@@ -134,7 +134,7 @@
+ 
+                 required property SystemTrayItem modelData
+ 
+-                name: `traymenu${root.trayItemsToIndices[modelData.id]}`
++                name: `traymenu${root.trayItemsToIndices[modelData?.id]}`
+                 sourceComponent: trayMenuComp
+ 
+                 Connections {
+@@ -153,7 +153,7 @@
+ 
+                     TrayMenu {
+                         popouts: root.popouts
+-                        trayItem: trayMenu.modelData.menu // qmllint disable unresolved-type
++                        trayItem: trayMenu.modelData?.menu ?? null // qmllint disable unresolved-type
+                     }
+                 }
+             }
+--- a/modules/bar/popouts/TrayMenu.qml
++++ b/modules/bar/popouts/TrayMenu.qml
+@@ -83,10 +83,10 @@
+                 required property QsMenuEntry modelData
+ 
+                 implicitWidth: Tokens.sizes.bar.trayMenuWidth
+-                implicitHeight: modelData.isSeparator ? 1 : children.implicitHeight
++                implicitHeight: modelData?.isSeparator ? 1 : children.implicitHeight
+ 
+                 radius: Tokens.rounding.full
+-                color: modelData.isSeparator ? Colours.palette.m3outlineVariant : "transparent"
++                color: modelData?.isSeparator ? Colours.palette.m3outlineVariant : "transparent"
+ 
+                 Loader {
+                     id: children
+@@ -95,7 +95,7 @@
+                     anchors.left: parent.left
+                     anchors.right: parent.right
+ 
+-                    active: !item.modelData.isSeparator
++                    active: !(item.modelData?.isSeparator ?? true)
+ 
+                     sourceComponent: Item {
+                         implicitHeight: label.implicitHeight
+@@ -106,7 +106,7 @@
+                             anchors.rightMargin: -Tokens.padding.small
+ 
+                             radius: item.radius
+-                            disabled: !item.modelData.enabled
++                            disabled: !item.modelData?.enabled
+ 
+                             onClicked: {
+                                 const entry = item.modelData;
+@@ -128,7 +128,7 @@
+                             asynchronous: true
+                             anchors.left: parent.left
+ 
+-                            active: item.modelData.icon !== ""
++                            active: (item.modelData?.icon ?? "") !== ""
+ 
+                             sourceComponent: IconImage {
+                                 asynchronous: true
+@@ -145,13 +145,13 @@
+                             anchors.leftMargin: icon.active ? Tokens.spacing.medium : 0
+ 
+                             text: labelMetrics.elidedText
+-                            color: item.modelData.enabled ? Colours.palette.m3onSurface : Colours.palette.m3outline
++                            color: item.modelData?.enabled ? Colours.palette.m3onSurface : Colours.palette.m3outline
+                         }
+ 
+                         TextMetrics {
+                             id: labelMetrics
+ 
+-                            text: item.modelData.text
++                            text: item.modelData?.text ?? ""
+                             font: label.font
+ 
+                             elide: Text.ElideRight
+@@ -165,7 +165,7 @@
+                             anchors.verticalCenter: parent.verticalCenter
+                             anchors.right: parent.right
+ 
+-                            active: item.modelData.hasChildren
++                            active: item.modelData?.hasChildren ?? false
+ 
+                             sourceComponent: MaterialIcon {
+                                 text: "chevron_right"
