@@ -32,7 +32,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Kopuz keeps its own nixpkgs/crane/rust-overlay so its Cachix binary cache stays valid.
-    kopuz.url = "github:Kopuz-org/kopuz";
+    kopuz.url = "git+https://github.com/Kopuz-org/kopuz.git?submodules=1";
   };
 
   outputs =
