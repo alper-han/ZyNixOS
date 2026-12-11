@@ -374,6 +374,13 @@ choose_gpu() {
   set_host_value videoDriver "\"$gpu\""
 }
 
+choose_boot_loader() {
+  info 'Boot loader: 1) Limine  2) GRUB'
+  ask_choice 'Choose boot loader (1-2)' 2
+  if [[ "$REPLY" == 1 ]]; then set_host_value bootLoader '"limine"'
+  else set_host_value bootLoader '"grub"'; fi
+}
+
 set_host_value() {
   local key="$1" literal="$2" file="./hosts/$selected_host/variables.nix"
   grep -Eq "^ *${key} = " "$file" || fail "Host variable $key is missing from $file."
@@ -389,6 +396,7 @@ configure_host() {
   done
   ask_secret 'User password' password
   choose_gpu
+  choose_boot_loader
   if ask_yes_no 'Edit other host variables with an installed editor?'; then
     editor=''
     for editor in "${EDITOR:-}" nano vim vi; do
@@ -399,6 +407,8 @@ configure_host() {
   fi
   set_host_value username "\"$username\""
   nix-instantiate --parse "./hosts/$selected_host/variables.nix" >/dev/null || fail 'Host variables are not valid Nix.'
+  boot_loader=$(nix eval --raw --file "./hosts/$selected_host/variables.nix" bootLoader) || fail 'Host variables lack bootLoader.'
+  [[ "$boot_loader" == limine || "$boot_loader" == grub ]] || fail "Unsupported bootLoader: $boot_loader"
 }
 
 # Collect every choice before formatting, including options for separate /home.
@@ -408,7 +418,7 @@ select_layout() {
   if compgen -G '/sys/firmware/efi/efivars/SecureBoot-*' >/dev/null; then
     local secure_file
     secure_file=$(compgen -G '/sys/firmware/efi/efivars/SecureBoot-*' | head -n 1)
-    [[ "$(od -An -tu1 -j4 -N1 "$secure_file" | tr -d '[:space:]')" != 1 ]] || fail 'Secure Boot is enabled; this GRUB configuration is unsigned. Disable it before installation.'
+    [[ "$(od -An -tu1 -j4 -N1 "$secure_file" | tr -d '[:space:]')" != 1 ]] || fail 'Secure Boot is enabled; a new install is not signed with enrolled keys yet. Disable it, install, then enroll keys with sbctl.'
   fi
 
   info 'Partitioning: 1) Automatic (entire disk erased)  2) Manual (selected partitions)'
@@ -608,7 +618,7 @@ review_plan() {
   [[ -z "$part_swap" ]] || swap_label="/dev/$part_swap (unencrypted)"
   info 'Final installation plan:'
   printf '  Host/user/GPU: %s / %s / %s\n' "$selected_host" "$username" "$gpu"
-  printf '  Firmware/boot: UEFI GRUB; disk /dev/%s (%s)\n' "$disk" "$disk_identity"
+  printf '  Firmware/boot: UEFI %s; disk /dev/%s (%s)\n' "$boot_loader" "$disk" "$disk_identity"
   printf '  Partitioning: %s\n' "$partitioning"
   printf '  EFI: /dev/%s; action %s (shared EFI is NEVER resized automatically)\n' "$part_boot" "$esp_action"
   printf '  Root: /dev/%s; FORMAT as %s; LUKS: %s\n' "$part_root" "$filesystem" "$luks_enabled"
