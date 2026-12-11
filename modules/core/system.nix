@@ -105,6 +105,13 @@ in
     priority = 100;
   };
 
+  # Small writeback limits so big writes don't stall fsync.
+  boot.kernel.sysctl = {
+    "vm.dirty_background_bytes" = 67108864; # 64 MiB
+    "vm.dirty_bytes" = 268435456; # 256 MiB
+    "kernel.nmi_watchdog" = 0;
+  };
+
   console.keyMap = "${consoleKeymap}";
 
   console.colors = [
