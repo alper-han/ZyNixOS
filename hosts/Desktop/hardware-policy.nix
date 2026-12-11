@@ -31,4 +31,6 @@
       ];
     });
   })); # pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-zen4;
+
+  boot.initrd.luks.devices."luks-root".bypassWorkqueues = true;
 }
