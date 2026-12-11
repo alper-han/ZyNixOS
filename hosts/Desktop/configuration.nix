@@ -3,6 +3,9 @@ let
   vars = import ./variables.nix;
 in
 {
+  # Allow access to Clientless.Web on this host.
+  networking.firewall.allowedTCPPorts = [ 5080 ];
+
   imports = [
     ../validation.nix
     ./hardware-configuration.nix
