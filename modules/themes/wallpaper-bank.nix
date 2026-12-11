@@ -1,13 +1,7 @@
 { pkgs, ... }:
 let
-  wallpaperRev = "5e88da74cec679ec351323c6af10e8f76e504fa7";
-
-  alperHanWallpapers = pkgs.fetchFromGitHub {
-    owner = "alper-han";
-    repo = "wallpapers";
-    rev = wallpaperRev;
-    hash = "sha256-L8auW7zU0wdyMHx3tHxxVnonSq4nVoKpx4lx3WHzJEc=";
-  };
+  alperHanWallpapers = pkgs.callPackage ./wallpaper-source.nix { };
+  wallpaperRev = alperHanWallpapers.rev;
 
   wallpaperBank = pkgs.runCommandLocal "zynix-wallpaper-bank" { } ''
     set -euo pipefail
