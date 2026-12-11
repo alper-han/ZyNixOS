@@ -476,8 +476,8 @@
               scout = "anthropic/claude-sonnet-5-5:low";
               sonic = "anthropic/claude-haiku-5-5:low";
               task = "anthropic/claude-sonnet-5-5:medium";
-              reviewer = "openai-codex/gpt-6.1-sol:medium";
-              security-reviewer = "openai-codex/gpt-6.1-sol:high";
+              reviewer = "openai-codex/gpt-6.2-sol:medium";
+              security-reviewer = "openai-codex/gpt-6.2-sol:high";
             };
             softRequestBudgetNotice = true;
             maxEffort = "high";
