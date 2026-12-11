@@ -51,7 +51,7 @@ in
       home = {
         username = "${username}";
         homeDirectory = "/home/${username}";
-        stateVersion = "26.11"; # Do not change!
+        stateVersion = "27.05"; # Do not change!
         sessionVariables = {
           # GUI editors must block so git commit, sudoedit, etc. wait for them.
           EDITOR = if editor == "vscode" then "code --wait" else "kate -b";
