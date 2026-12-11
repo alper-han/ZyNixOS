@@ -89,6 +89,15 @@ in
       message = "Invalid or missing sddmTheme '${vars.sddmTheme or ""}' in hosts/${host}/variables.nix. Expected: astronaut, black_hole, or purple_leaves.";
     }
     {
+      assertion =
+        vars ? bootLoader
+        && builtins.elem vars.bootLoader [
+          "limine"
+          "grub"
+        ];
+      message = "Invalid or missing bootLoader '${vars.bootLoader or ""}' in hosts/${host}/variables.nix. Expected: limine or grub.";
+    }
+    {
       assertion = vars ? isLaptop && builtins.isBool vars.isLaptop;
       message = "isLaptop must be a boolean in hosts/${host}/variables.nix.";
     }

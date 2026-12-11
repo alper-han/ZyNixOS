@@ -6,6 +6,7 @@
   fileManager = "thunar"; # thunar | yazi
   displayManager = "sddm"; # sddm | greetd
   sddmTheme = "purple_leaves"; # astronaut | black_hole | purple_leaves
+  bootLoader = "grub"; # limine | grub
   defaultWallpaper = "evening-sky.jpg";
   shell = "zsh"; # bash | zsh
   games = true;

@@ -1,9 +1,13 @@
 {
   config,
+  host,
   lib,
   pkgs,
   ...
 }:
+let
+  inherit (import ../../hosts/${host}/variables.nix) bootLoader;
+in
 {
   boot = {
     supportedFilesystems = [
@@ -40,9 +44,20 @@
       efi.efiSysMountPoint = "/boot";
       timeout = 5;
       systemd-boot.enable = false;
+      limine = {
+        enable = bootLoader == "limine";
+        enableNg = true;
+        maxGenerations = lib.mkDefault 5;
+        additionalFiles."efi/memtest86plus/mt86plus.efi" = "${pkgs.memtest86plus}/mt86plus.efi";
+        extraEntries = ''
+          /Memtest86+
+              protocol: efi
+              path: boot():/efi/memtest86plus/mt86plus.efi
+        '';
+      };
       grub = lib.mkMerge [
         {
-          enable = true;
+          enable = bootLoader == "grub";
           configurationLimit = 5;
           device = "nodev";
           efiSupport = true;
