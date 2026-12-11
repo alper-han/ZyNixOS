@@ -143,14 +143,6 @@ in
       Value = false;
       Status = "locked";
     };
-    "extensions.enabledScopes" = {
-      Value = 15;
-      Status = "locked";
-    };
-    "extensions.autoDisableScopes" = {
-      Value = 0;
-      Status = "locked";
-    };
     "browser.search.separatePrivateDefault" = {
       Value = true;
       Status = "locked";
