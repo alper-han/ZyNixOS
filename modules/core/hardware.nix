@@ -26,7 +26,7 @@ in
           # Omit KernelExperimental entirely unless you have a UUID list to pass.
           # KernelExperimental = true;
           Experimental = false;
-          JustWorksRepairing = "always";
+          JustWorksRepairing = "confirm";
           SecureConnections = "on";
         };
         GATT = {
