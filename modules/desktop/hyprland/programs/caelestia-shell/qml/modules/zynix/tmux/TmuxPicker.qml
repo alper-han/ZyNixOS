@@ -44,7 +44,7 @@ Scope {
     }
 
     function terminalCommand(session: var): var {
-        return ["uwsm", "app", "--", ...GlobalConfig.general.apps.terminal, "--hold", "-e", "tmux", "attach", "-t", session.name];
+        return ["uwsm-app", "--", ...GlobalConfig.general.apps.terminal, "--hold", "-e", "tmux", "attach", "-t", session.name];
     }
 
     function attachSession(session: var): void {

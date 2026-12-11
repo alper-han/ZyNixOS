@@ -72,7 +72,7 @@ pkgs.writeShellApplication {
 
 
           icon="$(desktop_field Icon "$desktop")"
-          command_json="$(jq -cn --arg gio "${pkgs.glib}/bin/gio" --arg desktop "$desktop" '["uwsm", "app", "--", $gio, "launch", $desktop]')"
+          command_json="$(jq -cn --arg gio "${pkgs.glib}/bin/gio" --arg desktop "$desktop" '["uwsm-app", "--", $gio, "launch", $desktop]')"
           emit_game "$name" "Desktop Entry" "''${icon:-sports_esports}" "" "$command_json"
         done < <(find "$app_dir" -maxdepth 1 -type f -name '*.desktop' -print0 2>/dev/null)
       done
@@ -146,7 +146,7 @@ pkgs.writeShellApplication {
               fi
             done
 
-            command_json="$(jq -cn --arg appid "$appid" '["uwsm", "app", "--", "steam", "steam://rungameid/" + $appid]')"
+            command_json="$(jq -cn --arg appid "$appid" '["uwsm-app", "--", "steam", "steam://rungameid/" + $appid]')"
             emit_game "$name" "Steam Library" steam "$icon_path" "$command_json"
           done < <(find "$steamapps" -maxdepth 1 -type f -name 'appmanifest_*.acf' -print0 2>/dev/null)
         done < <(scan_steam_library "$library_file")

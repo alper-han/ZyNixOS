@@ -90,6 +90,6 @@ QtObject {
         required property string label
         required property string url
         readonly property bool playlist: url.includes("playlist")
-        readonly property list<string> command: playlist ? ["uwsm", "app", "--", "mpv", "--vid=no", "--shuffle", url] : ["uwsm", "app", "--", "mpv", url]
+        readonly property list<string> command: playlist ? ["uwsm-app", "--", "mpv", "--vid=no", "--shuffle", url] : ["uwsm-app", "--", "mpv", url]
     }
 }

@@ -27,7 +27,7 @@ let
       exit 1
     fi
 
-    exec ${getExe pkgs.uwsm} app -- ${terminalExe} --working-directory "$target"
+    exec ${getExe' pkgs.uwsm "uwsm-app"} -- ${terminalExe} --working-directory "$target"
   '';
 
   copy-path = pkgs.writeShellScriptBin "thunar-copy-path" ''

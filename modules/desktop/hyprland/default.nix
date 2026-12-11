@@ -146,9 +146,9 @@ in
                 luaString = value: builtins.toJSON value;
                 editorExe =
                   if editor == "vscode" then getExe' pkgs.vscode "code" else getExe' pkgs.kdePackages.kate "kate";
-                app = "uwsm app --";
-                backgroundApp = "uwsm app -s b --";
-                serviceApp = "uwsm app -s s --";
+                app = "uwsm-app --";
+                backgroundApp = "uwsm-app -s b --";
+                serviceApp = "uwsm-app -s s --";
                 fileManagerCommand =
                   if fileManager == "yazi" then
                     "${app} ${getExe pkgs.${terminal}} -- ${getExe' pkgs.yazi "yazi"}"
@@ -176,8 +176,8 @@ in
                 btop = ${luaString (getExe config.programs.btop.package)}
                 screenshot = ${luaString (getExe (pkgs.callPackage ./scripts/screenshot.nix { }))}
                 night_mode = ${luaString "${backgroundApp} ${getExe pkgs.hyprsunset} --temperature 3500"}
-                clipboardTextCommand = ${luaString "uwsm app -s b -- ${getExe' pkgs.wl-clipboard "wl-paste"} --type text --watch cliphist store"}
-                clipboardImageCommand = ${luaString "uwsm app -s b -- ${getExe' pkgs.wl-clipboard "wl-paste"} --type image --watch cliphist store"}
+                clipboardTextCommand = ${luaString "uwsm-app -s b -- ${getExe' pkgs.wl-clipboard "wl-paste"} --type text --watch cliphist store"}
+                clipboardImageCommand = ${luaString "uwsm-app -s b -- ${getExe' pkgs.wl-clipboard "wl-paste"} --type image --watch cliphist store"}
                 clearClipboardCommand = ${luaString clearClipboardCommand}
                 kbdLayout = ${luaString kbdLayout}
                 kbdVariant = ${luaString kbdVariant}
