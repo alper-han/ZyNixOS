@@ -33,4 +33,16 @@
   })); # pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-zen4;
 
   boot.initrd.luks.devices."luks-root".bypassWorkqueues = true;
+
+  boot.loader.limine = {
+    # 511 MB ESP; each kernel+initrd pair is ~121 MB.
+    maxGenerations = 3;
+    # Keys: /var/lib/sbctl. Enroll once from firmware Setup Mode.
+    secureBoot = {
+      enable = true;
+      autoGenerateKeys = true;
+    };
+    panicOnChecksumMismatch = true;
+  };
+  environment.systemPackages = [ pkgs.sbctl ];
 }
