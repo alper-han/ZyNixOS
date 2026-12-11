@@ -1,7 +1,8 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 {
   services.ananicy = {
-    enable = true;
+    # Off: its rules ran bun/node as SCHED_IDLE.
+    enable = false;
     package = pkgs.ananicy-cpp;
     rulesProvider = pkgs.ananicy-rules-cachyos;
 
@@ -40,5 +41,7 @@
   };
 
   # Let Ananicy manage its delegated cgroup subtree.
-  systemd.services.ananicy-cpp.serviceConfig.Delegate = true;
+  systemd.services.ananicy-cpp = lib.mkIf config.services.ananicy.enable {
+    serviceConfig.Delegate = "yes";
+  };
 }
