@@ -217,7 +217,7 @@
           paste.largeMenuThreshold = 100;
           tools = {
             approval = { };
-            approvalMode = "yolo";
+            approvalMode = "always-ask";
             # Spill large outputs to recoverable artifacts instead of filling context.
             artifactSpillThreshold = 20;
             artifactTailBytes = 5;
@@ -530,8 +530,8 @@
           exa.enabled = true;
           secrets.enabled = true;
           dev = {
-            autoqa = true;
-            autoqaConsent = "granted";
+            autoqa = false;
+            autoqaConsent = "denied";
           };
 
         };
