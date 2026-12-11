@@ -85,7 +85,6 @@ in
       SystemMaxUse = "1G";
       MaxRetentionSec = "14day";
     };
-    logind.settings.Login.KillUserProcesses = true;
 
     printing.enable = false;
     avahi.enable = false; # mDNS/Bonjour
