@@ -362,7 +362,8 @@ in
       in
       {
         home.packages = with pkgs; [
-          discord
+          # TTS off: its speech-dispatcher spawn crashed on every start.
+          (discord.override { withTTS = false; })
           vesktop
         ];
 
