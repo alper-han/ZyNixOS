@@ -3,7 +3,6 @@ local function window(match, effects)
   hl.window_rule(effects)
 end
 
-window({ fullscreen = false }, { opacity = "0.95 override" })
 window({ class = ".*" }, { suppress_event = "maximize" })
 window({ class = "org\\.quickshell|swappy" }, { opaque = true })
 window({ float = true, xwayland = false }, { center = true })
