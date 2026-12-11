@@ -7,6 +7,13 @@
 }:
 let
   inherit (import ../../hosts/${host}/variables.nix) bootLoader;
+  # Logo sits between the help line and the vertically centred menu (2560x1440, 2x font).
+  limineWallpaper = pkgs.runCommandLocal "limine-wallpaper.png" { } ''
+    ${pkgs.imagemagick}/bin/magick -size 2560x1440 xc:'#1e1e2e' \
+      \( ${pkgs.callPackage ../themes/wallpaper-source.nix { }}/brands/os/catppuccin/nix-black-4k__zhichaoh-catppuccin-wallpapers__1d165878a0.webp \
+         -fuzz 3% -trim +repage -resize x220 \) \
+      -gravity north -geometry +0+330 -composite -depth 8 $out
+  '';
 in
 {
   boot = {
@@ -42,7 +49,7 @@ in
     loader = {
       efi.canTouchEfiVariables = true;
       efi.efiSysMountPoint = "/boot";
-      timeout = 5;
+      timeout = if bootLoader == "limine" then 1 else 5;
       systemd-boot.enable = false;
       limine = {
         enable = bootLoader == "limine";
@@ -54,6 +61,24 @@ in
               protocol: efi
               path: boot():/efi/memtest86plus/mt86plus.efi
         '';
+        # Catppuccin Macchiato
+        style = {
+          wallpapers = [ limineWallpaper ];
+          interface = {
+            branding = "ZyNixOS";
+            brandingColor = "c6a0f6";
+            helpColor = "a6da95";
+            helpColorBright = "eed49f";
+          };
+          graphicalTerminal = {
+            palette = "24273a;ed8796;a6da95;eed49f;8aadf4;f5bde6;8bd5ca;cad3f5";
+            brightPalette = "5b6078;ed8796;a6da95;eed49f;8aadf4;f5bde6;8bd5ca;cad3f5";
+            foreground = "cad3f5";
+            brightForeground = "cad3f5";
+            background = "ff1e1e2e";
+            brightBackground = "5b6078";
+          };
+        };
       };
       grub = lib.mkMerge [
         {
