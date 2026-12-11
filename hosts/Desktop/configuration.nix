@@ -3,8 +3,11 @@ let
   vars = import ./variables.nix;
 in
 {
-  # Allow access to Clientless.Web on this host.
-  networking.firewall.allowedTCPPorts = [ 5080 ];
+  # Clientless.Web: LAN sources only.
+  networking.firewall.extraInputRules = ''
+    ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16 } tcp dport 5080 accept
+    ip6 saddr { fc00::/7, fe80::/10 } tcp dport 5080 accept
+  '';
 
   imports = [
     ../validation.nix
