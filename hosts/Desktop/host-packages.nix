@@ -27,7 +27,7 @@ in
     # hoppscotch
     github-desktop
     sqlitebrowser
-    jetbrains.rider # .NET / Avalonia development
+    #jetbrains.rider # .NET / Avalonia development
     dotnet-sdk_11
     dotnet-runtime_11
     dotnet-ef
