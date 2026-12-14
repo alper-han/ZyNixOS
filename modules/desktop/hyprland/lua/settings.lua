@@ -75,7 +75,7 @@ hl.config({
   },
   misc = {
     middle_click_paste = false,
-    on_focus_under_fullscreen = false,
+    on_focus_under_fullscreen = 0,
     anr_missed_pings = 3,
     disable_hyprland_logo = true,
     disable_splash_rendering = true,
@@ -91,7 +91,6 @@ hl.config({
     allow_session_lock_restore = true,
     session_lock_xray = true,
     initial_workspace_tracking = false,
-    focus_on_activate = true,
     background_color = "rgb(201f23)",
   },
   cursor = {

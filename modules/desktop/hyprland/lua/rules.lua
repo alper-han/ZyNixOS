@@ -60,7 +60,7 @@ window({ class = "(steam_app_(default|[0-9]+))|gamescope" }, { immediate = true 
 window({ class = "(steam_app_(default|[0-9]+))|gamescope" }, { idle_inhibit = "always" })
 window({ class = "^(steam_app_.*|gamescope|.*\\.exe|pathofexilesteam\\.exe)$" }, { tag = "+games" })
 window({ initial_class = "^(.*\\.exe)$" }, { tag = "+games" })
-window({ tag = "games" }, { immediate = true, fullscreen = true, border_size = 0, no_anim = true, no_initial_focus = true, idle_inhibit = "always" })
+window({ tag = "games" }, { immediate = true, fullscreen = true, border_size = 0, no_anim = true, idle_inhibit = "always" })
 
 local function layer(namespace, effects)
   effects.match = { namespace = namespace }
