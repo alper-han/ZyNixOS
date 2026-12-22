@@ -95,7 +95,6 @@ let
     tmux
     mpv
     procps
-    wl-clipboard
     file
     xdg-utils
     exiftool

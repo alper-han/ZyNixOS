@@ -239,6 +239,7 @@
         "nixpkgs": "nixpkgs_3",
         "qemu-anti-detect": "qemu-anti-detect",
         "thunderbird-catppuccin": "thunderbird-catppuccin",
+        "yadigar": "yadigar",
         "zen-browser": "zen-browser"
       }
     },
@@ -277,6 +278,27 @@
         "owner": "catppuccin",
         "repo": "thunderbird",
         "type": "github"
+      }
+    },
+    "yadigar": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797735395,
+        "narHash": "sha256-3Z9o1RiOyHOTjcL29ncQUof1X6Tu7zV5i2CEsnJzIc0=",
+        "ref": "main",
+        "rev": "62bc2c72ea113451bbf369f14f1e7319a4ddbded",
+        "revCount": 1,
+        "type": "git",
+        "url": "https://github.com/alper-han/yadigar.git"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "https://github.com/alper-han/yadigar.git"
       }
     },
     "zen-browser": {

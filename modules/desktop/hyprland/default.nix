@@ -1,5 +1,6 @@
 {
   host,
+  inputs,
   lib,
   pkgs,
   ...
@@ -62,16 +63,17 @@ in
       inherit (lib) getExe getExe';
     in
     [
+      inputs.yadigar.homeManagerModules.default
       (
         { config, ... }:
         {
+          programs.yadigar.enable = true;
           services.hyprpolkitagent.enable = true;
 
           home.packages = (
             with pkgs;
             [
               brightnessctl
-              cliphist
               fuzzel
               grim
               grimblast
@@ -157,7 +159,6 @@ in
                 caelestia = "${app} caelestia";
                 shellCommand = "${serviceApp} caelestia shell -d";
                 shellToggle = "pkill -f '[q]uickshell -p /nix/store/[^ ]*caelestia-shell[^ ]*/share/caelestia-shell -n -d$' || ${shellCommand}";
-                clearClipboardCommand = "${app} ${getExe' pkgs.coreutils "rm"} -f \${XDG_CACHE_HOME:-\$HOME/.cache}/cliphist/db";
               in
               ''
                 mainMod = "SUPER"
@@ -176,9 +177,6 @@ in
                 btop = ${luaString (getExe config.programs.btop.package)}
                 screenshot = ${luaString (getExe (pkgs.callPackage ./scripts/screenshot.nix { }))}
                 night_mode = ${luaString "${backgroundApp} ${getExe pkgs.hyprsunset} --temperature 3500"}
-                clipboardTextCommand = ${luaString "uwsm-app -s b -- ${getExe' pkgs.wl-clipboard "wl-paste"} --type text --watch cliphist store"}
-                clipboardImageCommand = ${luaString "uwsm-app -s b -- ${getExe' pkgs.wl-clipboard "wl-paste"} --type image --watch cliphist store"}
-                clearClipboardCommand = ${luaString clearClipboardCommand}
                 kbdLayout = ${luaString kbdLayout}
                 kbdVariant = ${luaString kbdVariant}
                 vrr = 2
