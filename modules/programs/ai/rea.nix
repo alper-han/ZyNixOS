@@ -10,7 +10,7 @@
     # openjdk21
     # jadx
     # apktool
-    # wireshark-cli
+    wireshark-cli
     # rizin
     # binwalk
     # android-tools # also in modules/core/packages.nix
