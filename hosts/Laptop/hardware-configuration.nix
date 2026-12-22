@@ -21,20 +21,10 @@
   boot.kernelModules = [
     "kvm-intel"
   ];
-  boot.kernelParams = [
-    "nowatchdog"
-    "nmi_watchdog=0"
-    "intel_idle.max_cstate=1"
-  ];
-  boot.extraModprobeConfig = ''
-    options ath9k nohwcrypt=1 ps_enable=0 btcoex_enable=0
-  '';
 
   boot.extraModulePackages = [
 
   ];
-  # boot.kernelPackages = lib.mkForce pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-x86_64-v3;
-  # boot.kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
   boot.blacklistedKernelModules = [ ];
 
   fileSystems."/" = {

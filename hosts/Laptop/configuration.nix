@@ -6,6 +6,7 @@ in
   imports = [
     ../validation.nix
     ./hardware-configuration.nix
+    ./hardware-policy.nix
     ./host-packages.nix
 
     ../../modules/scripts
