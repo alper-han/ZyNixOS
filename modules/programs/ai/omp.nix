@@ -236,7 +236,7 @@
           paste.largeMenuThreshold = 100;
           tools = {
             approval = { };
-            approvalMode = "always-ask";
+            approvalMode = "yolo";
             # Spill large outputs to recoverable artifacts instead of filling context.
             artifactSpillThreshold = 20;
             artifactTailBytes = 5;
@@ -375,6 +375,7 @@
             noEmbeddings = false;
             llmMode = "smol";
           };
+          bash.gitGuard = false;
 
           edit = {
             mode = "hashline";
