@@ -55,6 +55,12 @@ in
     libinput.enable = true;
     fstrim.enable = true;
 
+    # Disk health warnings, also shown as desktop notifications.
+    smartd = {
+      enable = true;
+      notifications.systembus-notify.enable = true;
+    };
+
     # Do not auto-mount removable media. GVFS/UDisks remain available for an
     # explicit user mount through the desktop, with ACL-controlled /run/media.
     devmon.enable = false;
