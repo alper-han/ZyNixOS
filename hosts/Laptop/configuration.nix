@@ -34,7 +34,7 @@ in
     ../../modules/programs/terminal/${vars.terminal}
     ../../modules/programs/editor/${vars.editor}
     ../../modules/programs/file-manager/${vars.fileManager}
-    ../../modules/programs/ai
+    # ../../modules/programs/ai
     ../../modules/programs/cli/tmux
     ../../modules/programs/cli/direnv
     ../../modules/programs/cli/lazygit
@@ -47,8 +47,8 @@ in
     ../../modules/programs/media/obs-studio
     ../../modules/programs/media/mpv
     ../../modules/programs/misc/crossmacro
-    ../../modules/programs/misc/kde-connect
-    ../../modules/programs/misc/lact
+    # ../../modules/programs/misc/kde-connect
+    # ../../modules/programs/misc/lact
 
     # ../../modules/core/flatpak.nix
     # ../../modules/core/virtualisation/qemu-virt-manager.nix
