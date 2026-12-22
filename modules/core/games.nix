@@ -1,5 +1,19 @@
-{ pkgs, ... }:
 {
+  config,
+  host,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  inherit (import ../../hosts/${host}/variables.nix) username;
+in
+{
+  # gamemode.rules grants passwordless polkit access to its helpers only for this group.
+  users.users.${username}.extraGroups = lib.optionals config.programs.gamemode.enable [
+    "gamemode"
+  ];
+
   hardware.graphics = {
     enable = true;
   };
