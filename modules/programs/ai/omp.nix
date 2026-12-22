@@ -68,6 +68,7 @@
           symbolPreset = "nerd";
           colorBlindMode = false;
           composer = {
+            predictions = true;
             shape = "band";
             tokenRate = true;
             recallClearedDrafts = true;
@@ -85,7 +86,7 @@
             shimmer = "classic";
             pinnedAgents = "full";
             smoothStreaming = true;
-            hideToolActivity = false;
+            toolActivity = "detailed";
             showTokenUsage = true;
             showTurnTime = true;
             cacheMissMarker = true;
@@ -96,7 +97,6 @@
             showProgress = false;
           };
           images = {
-            autoResize = true;
             blockImages = false;
             describeForTextModels = true;
             urls = {
@@ -168,9 +168,7 @@
             antigravityEndpoint = "auto";
             fetch = "auto";
             openaiWebsockets = "auto";
-            cacheWarming = "idle";
-            # 5m TTL: subagents get no cache warming, and the main agent's idle warmer
-            # bridges short gaps; measured ~9.5% cheaper than the 1h default (2026-11-15).
+            cacheWarming = "streaming";
             cacheRetention = "short";
             openrouterVariant = "default";
             streamFirstEventTimeoutSeconds = -1;
@@ -187,7 +185,7 @@
           inlineToolDescriptors = "auto";
           includeModelInPrompt = true;
           includeWorkspaceTree = false;
-          skillful = false;
+          skillful = true;
           personality = "pragmatic";
 
           retry = {
@@ -269,7 +267,7 @@
             enabled = false;
             mode = "assistant";
             enhanced = false;
-            voice = "af_heart";
+            voice = "harper";
           };
           stt = {
             enabled = false;
@@ -365,6 +363,9 @@
             autoContinue = false;
           };
           mnemopi = {
+            injectionTokenLimit = 3000;
+            recallLimit = 6;
+            recallRelevance = "auto";
             scoping = "per-project";
             embeddingVariant = "multilingual";
             autoRecall = true;
@@ -466,7 +467,7 @@
             headless = true;
             cmux = true;
             freezeOnTurnEnd = true;
-            idleCloseSec = 1800;
+            idleCloseSec = 600;
           };
           images.questionTimeoutMs = 300000;
 
@@ -485,6 +486,9 @@
             refreshOnReplan = false;
           };
           task = {
+            autoParallel = "suggest";
+            agentIdleTtlMs = 180000;
+            maxIdleAgents = 4;
             eager = "default";
             batch = true;
             completionProbe = false;
@@ -513,15 +517,13 @@
           };
           isolation.backend = "auto";
           worktree.clone = true;
-          worktree.onStart = "ask";
+          worktree.onStart = "off";
           worktree.onExit = "ask";
           worktree.cleanSource = false;
           task.showResolvedModelBadge = true;
           skills = {
             enabled = true;
             enableSkillCommands = true;
-            enableCodexUser = false;
-            enableClaudeUser = false;
             enableClaudeProject = true;
             enablePiUser = true;
             enablePiProject = true;
@@ -533,9 +535,7 @@
             ];
           };
           commands = {
-            enableClaudeUser = false;
             enableClaudeProject = true;
-            enableOpencodeUser = false;
             enableOpencodeProject = true;
           };
 
@@ -551,7 +551,7 @@
             autoRedeemWeekly = "no";
           };
           exa.enabled = true;
-          secrets.enabled = true;
+          secrets.enabled = "on";
           dev = {
             autoqa = false;
             autoqaConsent = "denied";
@@ -573,6 +573,9 @@
             run mkdir -p "$HOME/.omp/agent"
             run mkdir -p "$HOME/.omp/agent/extensions/zen-free"
             run mkdir -p "$HOME/.omp/agent/skills"
+            if [ ! -f "$HOME/.omp/agent/.env" ]; then
+              run install -m 600 ${pkgs.writeText "omp-env" "OMP_MNEMOPI_EMBED_IDLE_MS=180000\n"} "$HOME/.omp/agent/.env"
+            fi
             if [ -d "$HOME/.agents/skills/reverse-engineer-anything" ]; then
               run ln -sfn "$HOME/.agents/skills/reverse-engineer-anything" "$HOME/.omp/agent/skills/reverse-engineer-anything"
             fi
