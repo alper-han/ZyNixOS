@@ -7,31 +7,58 @@
         ompSettings = {
           setupVersion = 3;
 
-          # Claude first; GPT only for cross-vendor review/advisor and image generation.
+          disabledProviders = [
+            "amd-account-1"
+            "amd-account-2"
+            "amd-account-3"
+            "amd-account-4"
+            "cliproxy"
+          ];
           modelProviderOrder = [
-            "anthropic"
             "openai-codex"
+            "anthropic"
           ];
           modelRoleStorage = "global";
+          modelPreset = "daily";
+          modelPresets = {
+            daily = {
+              defaultThinkingLevel = "auto";
+              modelRoles.default = "openai-codex/gpt-6.3-astra:auto";
+            };
+            deep = {
+              defaultThinkingLevel = "high";
+              modelRoles = {
+                default = "openai-codex/gpt-6.3-astra:high";
+                task = "openai-codex/gpt-6.3-astra:high";
+                plan = "openai-codex/gpt-6.3-astra:xhigh";
+                smol = "openai-codex/gpt-6.2-sol:medium";
+                scout = "openai-codex/gpt-6.3-astra:medium";
+              };
+            };
+            economy = {
+              defaultThinkingLevel = "low";
+              modelRoles.default = "openai-codex/gpt-6.3-astra:low";
+              modelRoles.smol = "openai-codex/gpt-6.1-terra:low";
+              modelRoles.scout = "openai-codex/gpt-6.1-terra:medium";
+            };
+          };
           modelRoles = {
-            default = "anthropic/claude-opus-5-5";
-            slow = "anthropic/claude-fable-5-2:high";
-            plan = "anthropic/claude-fable-5-2:high";
-            smol = "anthropic/claude-sonnet-5-5:medium";
-            task = "anthropic/claude-sonnet-5-5:medium";
-            vision = "anthropic/claude-sonnet-5-5:medium";
-            commit = "anthropic/claude-haiku-5-5:low";
-            tiny = "anthropic/claude-haiku-5-5:low";
-            memory = "anthropic/claude-haiku-5-5:low";
-            widget = "anthropic/claude-haiku-5-5:low";
-            # Free native System One judge; Haiku is the fallback when it is unavailable.
+            default = "openai-codex/gpt-6.3-astra:auto";
+            slow = "openai-codex/gpt-6.3-astra:xhigh";
+            plan = "openai-codex/gpt-6.3-astra:high";
+            smol = "openai-codex/gpt-6.2-sol:low";
+            scout = "openai-codex/gpt-6.2-sol:medium";
+            task = "openai-codex/gpt-6.3-astra:medium";
+            vision = "openai-codex/gpt-6.1-terra:high";
+            commit = "openai-codex/gpt-6-luna:low";
+            tiny = "openai-codex/gpt-6-luna:low";
+            memory = "openai-codex/gpt-6-luna:low";
+            widget = "openai-codex/gpt-6-luna:low";
             judge = "zen-free/jev-1.13-free";
-            advisor = "openai-codex/gpt-6.1-sol:medium";
+            advisor = "openai-codex/gpt-6.3-astra:high";
             image = "openai-codex/gpt-image-2";
           };
           advisor.enabled = false;
-          # Off: one-way Opus→Sonnet handoff rewrites the whole cache; break-even ~30-37
-          # requests after the first edit, median real task is 8. Use /prewalk manually for long jobs.
           prewalk.auto = "off";
 
           theme = {
@@ -172,36 +199,28 @@
             # Switch away only when quota is fully exhausted, so slowMode can engage at the wall.
             usageReservePct = 0;
             usageReservePolicy = "auto";
-            fallbackChains = {
-              "anthropic/claude-fable-5-2" = [
-                "anthropic/claude-opus-5-5"
-                "openai-codex/gpt-6.1-sol"
-              ];
-              "anthropic/claude-opus-5-5" = [
-                "openai-codex/gpt-6.1-sol"
-                "zen-free/glm-5.3-flash-free"
-              ];
-              "anthropic/claude-sonnet-5-5" = [
-                "openai-codex/gpt-6.1-sol"
-                "zen-free/glm-5.3-flash-free"
-              ];
-              "anthropic/claude-haiku-5-5" = [
-                "openai-codex/gpt-6-luna"
-                "zen-free/glm-5.3-flash-free"
-              ];
-              "openai-codex/*" = [
-                "anthropic/claude-opus-5-5"
-                "zen-free/glm-5.3-flash-free"
-              ];
-              "zen-free/glm-5.3-flash-free" = [ "zen-free/deepseek-v4.1-flash-free" ];
-              judge = [ "anthropic/claude-haiku-5-5:low" ];
-              "amd-account-1/*" = [ "amd-account-2/*" "amd-account-3/*" "amd-account-4/*" ];
-              "amd-account-2/*" = [ "amd-account-3/*" "amd-account-4/*" "amd-account-1/*" ];
-              "amd-account-3/*" = [ "amd-account-4/*" "amd-account-1/*" "amd-account-2/*" ];
-              "amd-account-4/*" = [ "amd-account-1/*" "amd-account-2/*" "amd-account-3/*" ];
-              # Gemini is being dropped: no image fallback beyond gpt-image-2.
-              image = [ ];
-            };
+            fallbackOn = "usage-limit";
+            fallbackChains =
+              let
+                opus = [ "anthropic/claude-opus-5-5" ];
+                sonnet = [ "anthropic/claude-sonnet-5-5:low" ];
+              in
+              {
+                default = opus;
+                smol = [ "anthropic/claude-sonnet-5-5:medium" ];
+                scout = [ "anthropic/claude-sonnet-5-5:medium" ];
+                task = opus;
+                slow = opus;
+                plan = opus;
+                vision = [ "anthropic/claude-sonnet-5-5:medium" ];
+                commit = sonnet;
+                advisor = opus;
+                image = [ ];
+                judge = [ ];
+                memory = sonnet;
+                tiny = sonnet;
+                widget = sonnet;
+              };
             rateLimitWalksChain = true;
             fallbackRevertPolicy = "cooldown-expiry";
           };
@@ -307,10 +326,14 @@
             # Exact keys only: a fixed trigger past a model's window opens its pricier
             # extended window (e.g. Haiku 5.5 above 100K), so never use "anthropic/*".
             modelThresholds = {
-              "anthropic/claude-opus-5-5" = "f600000";
-              "anthropic/claude-sonnet-5-5" = "f600000";
-              "anthropic/claude-fable-5-2" = "f600000";
-              "openai-codex/gpt-6.1-sol" = "f300000";
+              "anthropic-api/claude-opus-5-5" = "f650000";
+              "anthropic-api/claude-sonnet-5-5" = "f650000";
+              "anthropic-api/claude-fable-5-2" = "f650000";
+              "anthropic/claude-opus-5-5" = "f650000";
+              "anthropic/claude-sonnet-5-5" = "f650000";
+              "anthropic/claude-fable-5-2" = "f650000";
+              "openai-codex/gpt-6.1-sol" = "f450000";
+              "openai-codex/gpt-6.2-sol" = "f450000";
             };
             thresholdTokens = -1;
             handoffSaveToDisk = false;
@@ -473,11 +496,11 @@
             # Long implementation assignments keep their own larger request budget.
             agentSoftRequestBudget.task = 300;
             agentModelOverrides = {
-              scout = "anthropic/claude-sonnet-5-5:low";
-              sonic = "anthropic/claude-haiku-5-5:low";
-              task = "anthropic/claude-sonnet-5-5:medium";
-              reviewer = "openai-codex/gpt-6.2-sol:medium";
-              security-reviewer = "openai-codex/gpt-6.2-sol:high";
+              scout = "@scout";
+              sonic = "@tiny";
+              task = "@task";
+              reviewer = "openai-codex/gpt-6.3-astra:high";
+              security-reviewer = "openai-codex/gpt-6.3-astra:high";
             };
             softRequestBudgetNotice = true;
             maxEffort = "high";
@@ -517,7 +540,6 @@
 
           providers.maxInFlightRequests = {
             "openai-codex" = 4;
-            "google-antigravity" = 2;
           };
           codexResets = {
             autoRedeem5h = "no";
