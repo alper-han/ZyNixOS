@@ -14,7 +14,7 @@
   videoDriver = "nvidia"; # nvidia | amdgpu | intel | none
   bluetoothSupport = true;
   isLaptop = true;
-  powerManager = "cpufreq"; # cpufreq | tlp | none
+  powerManager = "none"; # cpufreq | tlp | none
 
   locale = "en_US.UTF-8";
   timezone = "Europe/Istanbul"; # IANA timezone
