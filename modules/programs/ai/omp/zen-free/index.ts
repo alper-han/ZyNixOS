@@ -436,10 +436,6 @@ export const ZEN_REASONING_COMPAT: Readonly<Record<string, ZenReasoningPolicy>> 
   requiresReasoningContentForToolCalls: true,
   allowsSyntheticReasoningContentForToolCalls: false,
  },
- 'glm-5.3-flash-free': {
-  requiresReasoningContentForToolCalls: true,
-  allowsSyntheticReasoningContentForToolCalls: false,
- },
  'flint-40b-free': {
   requiresReasoningContentForToolCalls: true,
   allowsSyntheticReasoningContentForToolCalls: false,

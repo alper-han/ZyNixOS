@@ -1,4 +1,16 @@
 providers:
+  anthropic-api:
+    baseUrl: https://api.anthropic.com
+    api: anthropic-messages
+    auth: apiKey
+    apiKey: '!cat "$HOME/.omp/agent/anthropic-api.key"'
+    models:
+      - id: claude-opus-5-5
+      - id: claude-sonnet-5-5
+      - id: claude-haiku-5-5
+        contextWindow: 100000
+        maxContextWindow: 1000000
+      - id: claude-fable-5-2
   # Unofficial Zen Free integration; limited-time availability and upstream client checks may change.
   # User configuration only; no installed OMP files are patched. Snapshot: 2026-10-31.
   # baseUrl is the documented Chat Completions route; free tier is denied on the legacy /inference/v1 path.
@@ -39,7 +51,8 @@ providers:
         reasoning: true
         input: [text, image]
         cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
-        thinking: { mode: effort, efforts: [minimal, low, medium, high, xhigh, max] }
+        thinking:
+          { mode: effort, efforts: [minimal, low, medium, high, xhigh, max] }
       - id: MiMo-V2.6-Flash
         name: AMD MiMo-V2.6-Flash
         contextWindow: 1048576
@@ -48,7 +61,8 @@ providers:
         reasoning: true
         input: [text, image]
         cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
-        thinking: { mode: effort, efforts: [minimal, low, medium, high, xhigh, max] }
+        thinking:
+          { mode: effort, efforts: [minimal, low, medium, high, xhigh, max] }
       - id: Qwen3.8-Flash-Next
         name: AMD Qwen3.8-Flash-Next
         contextWindow: 262144
@@ -183,13 +197,14 @@ providers:
           supportsReasoningEffort: true
           requiresReasoningContentForToolCalls: true
           allowsSyntheticReasoningContentForToolCalls: false
-      # Upstream publishes no Jev token limits; do not invent them.
+      # Upstream catalog: 64K context, no output limit (decision output).
       - id: "jev-1.13-free"
         name: "Jev 1.13 (Zen Free — judgment only)"
         api: "typesafe"
         # Match OMP's built-in opencode-zen seed; the typesafe judgment route
         # appends /v1/systemone itself.
         baseUrl: "https://opencode.ai/zen"
+        contextWindow: 64000
         supportsTools: false
         reasoning: false
         input: [text]
@@ -210,23 +225,6 @@ providers:
           supportsForcedToolChoice: false
           requiresReasoningContentForToolCalls: true
           allowsSyntheticReasoningContentForToolCalls: false
-      # Free Zen variant: 200K/32K, not the paid GLM-5.3-Flash 1M/128K limits.
-      - id: "glm-5.3-flash-free"
-        name: "GLM-5.3-Flash (Zen Free; ZDR/no training)"
-        baseUrl: https://opencode.ai/inference/openai/v1
-        contextWindow: 200000
-        maxTokens: 32000
-        supportsTools: true
-        reasoning: true
-        input: [text, image]
-        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
-        thinking:
-          mode: effort
-          efforts: [low, high, max]
-        compat:
-          supportsReasoningEffort: true
-          requiresReasoningContentForToolCalls: true
-          allowsSyntheticReasoningContentForToolCalls: false
       - id: "flint-40b-free"
         name: "Flint 40B Free (Zen Free; data may improve model)"
         contextWindow: 262144
@@ -237,7 +235,74 @@ providers:
         cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
         thinking:
           mode: effort
+          efforts: [low, medium, high, xhigh, max]
+        compat:
+          supportsReasoningEffort: true
+          requiresReasoningContentForToolCalls: true
+          allowsSyntheticReasoningContentForToolCalls: false
+      # Catalog publishes no effort ladder; the gateway rejects `minimal` and lists
+      # low/medium/high/xhigh/max as supported. Explicit, so OMP does not inherit
+      # its generic bundled ladder (which includes the rejected `minimal`).
+      - id: "iceman-free"
+        name: "Iceman Free (Zen Free stealth; data retained to improve model)"
+        contextWindow: 262144
+        maxTokens: 131072
+        supportsTools: true
+        reasoning: true
+        input: [text]
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
+        thinking:
+          mode: effort
+          efforts: [low, medium, high, xhigh, max]
+        compat:
+          supportsReasoningEffort: true
+          requiresReasoningContentForToolCalls: true
+          allowsSyntheticReasoningContentForToolCalls: false
+      # Upstream: 1M context / 256K output; 100 requests per day; hosted in China.
+      # Catalog lists a reasoning toggle without levels; OMP's bundled ladder below is
+      # accepted on the wire and changes reasoning length (minimal < xhigh).
+      - id: "longcat-2.5-free"
+        name: "LongCat 2.5 Free (Zen Free; ZDR, China-hosted, 100 req/day)"
+        contextWindow: 1000000
+        maxTokens: 262144
+        supportsTools: true
+        reasoning: true
+        input: [text, image]
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
+        thinking:
+          mode: effort
           efforts: [minimal, low, medium, high, xhigh]
+        compat:
+          supportsReasoningEffort: true
+          requiresReasoningContentForToolCalls: true
+          allowsSyntheticReasoningContentForToolCalls: false
+      # Operational input window 960K (upstream total 1M); effort is on/off (none|high).
+      - id: "hy4-flash-free"
+        name: "Hy4 flash Free (Zen Free; ZDR/no training)"
+        contextWindow: 983040
+        maxTokens: 65536
+        supportsTools: true
+        reasoning: true
+        input: [text, image]
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
+        thinking:
+          mode: effort
+          efforts: [high]
+        compat:
+          supportsReasoningEffort: true
+          requiresReasoningContentForToolCalls: true
+          allowsSyntheticReasoningContentForToolCalls: false
+      - id: "tidepool-alpha-free"
+        name: "Tidepool Alpha Free (Zen Free stealth; no published data policy)"
+        contextWindow: 1048576
+        maxTokens: 131072
+        supportsTools: true
+        reasoning: true
+        input: [text]
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
+        thinking:
+          mode: effort
+          efforts: [minimal, low, medium, high, xhigh, max]
         compat:
           supportsReasoningEffort: true
           requiresReasoningContentForToolCalls: true
@@ -245,7 +310,7 @@ providers:
   strata:
     baseUrl: http://127.0.0.1:8080/v1
     api: openai-completions
-    apiKey: "!printf '%s' \"$STRATA_API_KEY\""
+    apiKey: '!printf ''%s'' "$STRATA_API_KEY"'
     authHeader: true
     models:
       - id: qwen3.8-flash-next-coder-iq1_m
@@ -299,7 +364,7 @@ providers:
   cliproxy:
     baseUrl: http://192.168.0.200:8317/v1
     api: openai-completions
-    apiKey: "!printf '%s' \"$CLIPROXY_API_KEY\""
+    apiKey: '!printf ''%s'' "$CLIPROXY_API_KEY"'
     authHeader: true
     models:
       - id: gpt-6-luna
@@ -350,10 +415,71 @@ providers:
         reasoning: false
         input: [text, image]
         cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
+      # Subscription usage is unmetered here; zero cost does not mean a free API.
+      - &cliproxyGemini
+        id: gemini-2.5-flash
+        name: Gemini 2.5 Flash (CLIProxy)
+        contextWindow: 1048576
+        maxTokens: 65536
+        supportsTools: true
+        reasoning: true
+        thinking: { mode: effort, efforts: [minimal, low, medium, high] }
+        input: [text, image]
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
+        compat: &cliproxyGeminiCompat
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsStrictMode: false
+          supportsReasoningEffort: true
+          reasoningContentField: reasoning_content
+          maxTokensField: max_tokens
+      - <<: *cliproxyGemini
+        id: gemini-2.5-flash-lite
+        name: Gemini 2.5 Flash Lite (CLIProxy)
+      - <<: *cliproxyGemini
+        id: gemini-3-flash
+        name: Gemini 3 Flash (CLIProxy)
+      - <<: *cliproxyGemini
+        id: gemini-3.1-flash-lite
+        name: Gemini 3.1 Flash Lite (CLIProxy)
+        maxTokens: 65535
+      - <<: *cliproxyGemini
+        id: gemini-3.5-flash-lite
+        name: Gemini 3.5 Flash Lite (CLIProxy)
+        maxTokens: 65535
+      - <<: *cliproxyGemini
+        id: gemini-3.8-flash
+        name: Gemini 3.8 Flash (CLIProxy)
+        thinking: { mode: effort, efforts: [low, medium, high] }
+        compat:
+          <<: *cliproxyGeminiCompat
+          extraBody: { model: gemini-3.8-flash-tiered }
+      - <<: *cliproxyGemini
+        id: gemini-4-hydrogen
+        name: Gemini 4 Hydrogen (CLIProxy)
+        thinking:
+          mode: effort
+          efforts: [low, medium, high, xhigh]
+          defaultLevel: medium
+          requiresEffort: true
+        compat:
+          <<: *cliproxyGeminiCompat
+          # A listed wire ID gets through proxy lookup; explicit reasoning_effort
+          # selects the matching low/medium/high/xhigh sibling in CLIProxy.
+          extraBody: { model: gemini-4-hydrogen-medium }
+      - id: gemini-3.1-flash-image
+        name: Gemini 3.1 Flash Image (CLIProxy)
+        api: google-generative-ai
+        baseUrl: http://192.168.0.200:8317/v1beta
+        kind: image
+        supportsTools: false
+        reasoning: true
+        input: [text, image]
+        cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }
   explabs:
     baseUrl: https://api.experientiallabs.ai/v1
     api: openai-completions
-    apiKey: "!printf '%s' \"$EXPLABS_API_KEY\""
+    apiKey: '!printf ''%s'' "$EXPLABS_API_KEY"'
     authHeader: true
     compat:
       supportsStore: false
