@@ -38,7 +38,10 @@ in
       enable = true;
       remotePlay.openFirewall = false;
       dedicatedServer.openFirewall = false;
-      extraCompatPackages = [ pkgs.proton-ge-bin pkgs.proton-cachyos-bin ];
+      extraCompatPackages = [
+        pkgs.proton-ge-bin
+        pkgs.proton-cachyos-bin
+      ];
       gamescopeSession = {
         # Avoid NixOS Steam's setuid bwrap wrapper path; normal Steam launch only
         # needs unprivileged user namespaces, which are already enabled.

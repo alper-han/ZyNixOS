@@ -15,7 +15,9 @@ let
     # Prefs already declared in policies.nix keep their own entry.
     Preferences = lib.filterAttrs (_: isLocked) allSettings // basePolicies.Preferences;
   };
-  profileSettings = lib.mapAttrs (_: value: if isLocked value then value.Value else value) allSettings;
+  profileSettings = lib.mapAttrs (
+    _: value: if isLocked value then value.Value else value
+  ) allSettings;
 in
 {
   # environment.systemPackages = with pkgs; [inputs.zen-browser.packages.${stdenv.hostPlatform.system}.default];

@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   services.ananicy = {
     # Off: its rules ran bun/node as SCHED_IDLE.

@@ -10,7 +10,9 @@ let
   # Logo sits between the help line and the vertically centred menu (2560x1440, 2x font).
   limineWallpaper = pkgs.runCommandLocal "limine-wallpaper.png" { } ''
     ${pkgs.imagemagick}/bin/magick -size 2560x1440 xc:'#1e1e2e' \
-      \( ${pkgs.callPackage ../themes/wallpaper-source.nix { }}/brands/os/catppuccin/nix-black-4k__zhichaoh-catppuccin-wallpapers__1d165878a0.webp \
+      \( ${
+        pkgs.callPackage ../themes/wallpaper-source.nix { }
+      }/brands/os/catppuccin/nix-black-4k__zhichaoh-catppuccin-wallpapers__1d165878a0.webp \
          -fuzz 3% -trim +repage -resize x220 \) \
       -gravity north -geometry +0+330 -composite -depth 8 $out
   '';

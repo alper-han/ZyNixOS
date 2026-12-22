@@ -31,9 +31,11 @@ in
   };
 
   # libvirt's dnsmasq hands out guest IPs; NixOS firewall drops DHCP on bridges otherwise.
-  networking.firewall.interfaces.virbr0.allowedUDPPorts = lib.mkIf config.virtualisation.libvirtd.enable [
-    67
-  ];
+  networking.firewall.interfaces.virbr0.allowedUDPPorts =
+    lib.mkIf config.virtualisation.libvirtd.enable
+      [
+        67
+      ];
 
   programs.virt-manager.enable = config.virtualisation.libvirtd.enable;
 
