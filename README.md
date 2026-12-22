@@ -21,7 +21,9 @@ An x86_64 NixOS flake for UEFI systems, built around Hyprland, Caelestia Shell, 
 
 ## Hosts
 
-The flake defines `Default`, `Desktop`, and `Laptop`. `Default` is the starting point for new hosts; hardware configuration files are machine-specific and must not be reused on another machine.
+The flake defines `Default`, `Desktop`, `Laptop`, and `Server`. `Default` is the starting point for new hosts; hardware configuration files are machine-specific and must not be reused on another machine.
+
+`Server` is a headless host with rootless Podman and imports none of the desktop modules. Its containers run as the unprivileged `containers` user; open its shell with `containers-shell`.
 
 ## Install
 
