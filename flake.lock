@@ -72,11 +72,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797895189,
-        "narHash": "sha256-2V/4Rjnoj03zHPd8u4Y1iREXmCli9cF/SktcbP6Ge4I=",
+        "lastModified": 1798081427,
+        "narHash": "sha256-jG8yArUAT/y+3AZhlIkb5jQvKiLwk5zS7Osvq5U5FvY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "85679df5b9599b65f9585b2cd0a763839bc3b5e5",
+        "rev": "46141248e1f027240150fe3c140c25ec66523efa",
         "type": "github"
       },
       "original": {
@@ -92,11 +92,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797886964,
-        "narHash": "sha256-NwfzXVrAXDYsFvqFfRgcu0jhD8MNdDkQomS9a+oTz3o=",
+        "lastModified": 1798133763,
+        "narHash": "sha256-9GecZPVyWpkP3nAqbOJ7ouoki4G+BXxoKVy3L3SK6Cg=",
         "ref": "refs/heads/master",
-        "rev": "59425caeb7fe4117384fde11480ef6c3bd543305",
-        "revCount": 1869,
+        "rev": "6c2ddb77e4970fceceb00b74a85b8badad8cedec",
+        "revCount": 1877,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/Kopuz-org/kopuz.git"
@@ -114,16 +114,16 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797897492,
-        "narHash": "sha256-9g4RHYpSFoUvbZpYFAPHGZjhkjk67ScandYE+58MiNQ=",
+        "lastModified": 1798064234,
+        "narHash": "sha256-SnUiJ3BMsY8YNljRtdzpBNJUh6/AHb5/JuJpVLjoOVA=",
         "owner": "xddxdd",
         "repo": "nix-cachyos-kernel",
-        "rev": "578f740f7a010b16e39d9d65ee238b027a17df41",
+        "rev": "37750c18142eba750d2aae05c279b0ca446c93a8",
         "type": "github"
       },
       "original": {
         "owner": "xddxdd",
-        "ref": "master",
+        "ref": "release",
         "repo": "nix-cachyos-kernel",
         "type": "github"
       }
@@ -178,11 +178,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797842711,
-        "narHash": "sha256-HDYiFubeq0jfEPJ3is3NP3YGHf+rMSREwNAyD/3PXIk=",
+        "lastModified": 1798016396,
+        "narHash": "sha256-ubVvYkOA8bNztbMCzUeI6uQN3kcGtlVNhYcJSs8SQEE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "60de194ac424df6c3e05d66179667dc3e57ce838",
+        "rev": "8afdcc0a429582058cfd60abb9c5a8836a4db363",
         "type": "github"
       },
       "original": {
@@ -287,11 +287,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797735395,
-        "narHash": "sha256-3Z9o1RiOyHOTjcL29ncQUof1X6Tu7zV5i2CEsnJzIc0=",
+        "lastModified": 1797977546,
+        "narHash": "sha256-1SQUBx3E27d2kld5BCyN4Kc6eMLuk2h4Mv8NnB6ImE4=",
         "ref": "main",
-        "rev": "62bc2c72ea113451bbf369f14f1e7319a4ddbded",
-        "revCount": 1,
+        "rev": "eb9b0c828b815aeca03bb93f7e0243024ee919cc",
+        "revCount": 24,
         "type": "git",
         "url": "https://github.com/alper-han/yadigar.git"
       },
@@ -311,11 +311,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797731597,
-        "narHash": "sha256-Y8I+0CK30+qMQf6cTrmoZf6ibBicKwTOfHiwmMUbx1k=",
+        "lastModified": 1798123618,
+        "narHash": "sha256-98XLyk/pMRWQTxp8QLXclya7BVyh93wDihsD/ldkYVE=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "7f20ff3dfab3ff8ef4099cb401e565aba728c790",
+        "rev": "69251743bd1dba9b347f2017d9c5d43ec271854f",
         "type": "github"
       },
       "original": {
