@@ -200,17 +200,17 @@
             fallbackOn = "usage-limit";
             fallbackChains =
               let
-                opus = [ "anthropic/claude-opus-5-5" ];
-                sonnet = [ "anthropic/claude-sonnet-5-5:low" ];
+                opus = [ "anthropic/claude-opus-5-6" ];
+                sonnet = [ "anthropic/claude-sonnet-5-6:low" ];
               in
               {
                 default = opus;
-                smol = [ "anthropic/claude-sonnet-5-5:medium" ];
-                scout = [ "anthropic/claude-sonnet-5-5:medium" ];
+                smol = [ "anthropic/claude-sonnet-5-6:medium" ];
+                scout = [ "anthropic/claude-sonnet-5-6:medium" ];
                 task = opus;
                 slow = opus;
                 plan = opus;
-                vision = [ "anthropic/claude-sonnet-5-5:medium" ];
+                vision = [ "anthropic/claude-sonnet-5-6:medium" ];
                 commit = sonnet;
                 advisor = opus;
                 image = [ ];
@@ -324,11 +324,11 @@
             # Exact keys only: a fixed trigger past a model's window opens its pricier
             # extended window (e.g. Haiku 5.5 above 100K), so never use "anthropic/*".
             modelThresholds = {
-              "anthropic-api/claude-opus-5-5" = "f650000";
-              "anthropic-api/claude-sonnet-5-5" = "f650000";
+              "anthropic-api/claude-opus-5-6" = "f400000";
+              "anthropic-api/claude-sonnet-5-6" = "f650000";
               "anthropic-api/claude-fable-5-2" = "f650000";
-              "anthropic/claude-opus-5-5" = "f650000";
-              "anthropic/claude-sonnet-5-5" = "f650000";
+              "anthropic/claude-opus-5-6" = "f400000";
+              "anthropic/claude-sonnet-5-6" = "f650000";
               "anthropic/claude-fable-5-2" = "f650000";
               "openai-codex/gpt-6.1-sol" = "f450000";
               "openai-codex/gpt-6.2-sol" = "f450000";

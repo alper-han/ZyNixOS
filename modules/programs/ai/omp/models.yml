@@ -5,6 +5,20 @@ providers:
     auth: apiKey
     apiKey: '!cat "$HOME/.omp/agent/anthropic-api.key"'
     models:
+      - id: claude-opus-5-6
+        contextWindow: 1000000
+        maxTokens: 128000
+        reasoning: true
+        input: [text, image]
+        cost: { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 }
+        thinking: { mode: effort, efforts: [low, medium, high, xhigh, max] }
+      - id: claude-sonnet-5-6
+        contextWindow: 1000000
+        maxTokens: 128000
+        reasoning: true
+        input: [text, image]
+        cost: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 }
+        thinking: { mode: effort, efforts: [low, medium, high, xhigh, max] }
       - id: claude-opus-5-5
       - id: claude-sonnet-5-5
       - id: claude-haiku-5-5
