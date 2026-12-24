@@ -260,6 +260,8 @@ in
   lock = {
     enableFprint = false;
     hideNotifs = true;
+    # Screen capture kills the shell when monitors disconnect while locked (caelestia-dots/shell#2344).
+    useWallpaper = true;
   };
 
   sidebar.enabled = true;
