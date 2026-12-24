@@ -35,13 +35,4 @@
       nvidiaBusId = "PCI:1:0:0";
     };
   };
-
-  # Hyprland GPU order; the first card is the primary renderer.
-  home-manager.sharedModules = [
-    {
-      xdg.configFile."uwsm/env-hyprland".text = ''
-        export AQ_DRM_DEVICES=/dev/dri/card0:/dev/dri/card1
-      '';
-    }
-  ];
 }
