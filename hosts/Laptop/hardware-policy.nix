@@ -7,6 +7,8 @@
 {
   # Mainline instead of the shared CachyOS default.
   boot.kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
+  # NixOS only loads UVM explicitly for the open NVIDIA driver.
+  boot.kernelModules = [ "nvidia_uvm" ];
   boot.kernelParams = [
     "nowatchdog"
     "nmi_watchdog=0"
